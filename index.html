@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>氿氿的直播空间 · 直播回放与动态</title>
+<meta name="description" content="一名氿氿民用ai制作的直播回放，现在功能暂时不多后面我会添加多一点东西的。">
+<link rel="canonical" href="https://www.jiujiumin.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="氿氿的直播空间">
+<meta property="og:title" content="氿氿的直播空间 · 直播回放与动态">
+<meta property="og:description" content="一名氿氿民用ai制作的直播回放，现在功能暂时不多后面我会添加多一点东西的。">
+<meta property="og:url" content="https://www.jiujiumin.cn/">
+<meta property="og:image" content="https://www.jiujiumin.cn/preview-desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f6f9">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "氿氿的直播空间",
+  "alternateName": ["氿氿档案馆", "jiujiumin"],
+  "url": "https://www.jiujiumin.cn/",
+  "description": "氿氿ayumiko 的直播回放与动态档案馆，按日历翻看 2022 年至今的 1000+ 场直播。",
+  "inLanguage": "zh-CN",
+  "about": {
+    "@type": "Person",
+    "name": "氿氿ayumiko",
+    "url": "https://space.bilibili.com/2482644",
+    "sameAs": ["https://space.bilibili.com/2482644", "https://live.bilibili.com/943565"]
+  }
+}
+</script><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="stylesheet" href="css/style.css?v=1796670600">
+</head>
+<body data-view="home">
+<script>document.body.dataset.view = /^#(replays|dynamics|collections)(\/|$)/.test(location.hash) ? location.hash.slice(1).split('/')[0] : 'home';</script>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="回到主页">
+      <img class="brand-mark" src="img/logo.png" alt="" aria-hidden="true">
+      <span>
+        氿氿的直播空间
+        <small>AYUMIKO LIVE</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#home" data-view="home">主页</a>
+      <a href="#replays" data-view="replays">回放</a>
+      <a href="#dynamics" data-view="dynamics">动态</a>
+      <a href="#collections" data-view="collections">合集</a>
+      <a href="#dynamics">切片（待开发）</a>
+    </nav>
+
+    <a class="live-btn" href="https://live.bilibili.com/943565" target="_blank" rel="noopener noreferrer" data-room-link>
+      直播间
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 主播卡 -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="avatar-wrap">
+          <img class="avatar" id="avatar" alt="主播头像" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-kicker" id="hero-kicker">
+            <span class="pill" id="live-pill"><i class="dot"></i><span>未开播</span></span>
+            <span class="pill" id="room-pill">绝区零</span>
+            <span class="pill">VUP</span>
+          </div>
+          <h1 id="owner-name">氿氿ayumiko</h1>
+          <p class="hero-sign" id="owner-sign"></p>
+          <div class="hero-meta">
+            <span><b id="meta-fans">—</b> 粉丝</span>
+            <span><b id="meta-level">—</b> 等级</span>
+            <span><b id="meta-days">—</b> 开播日</span>
+            <span id="meta-range"></span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="room-btn" href="https://live.bilibili.com/943565" target="_blank" rel="noopener noreferrer">
+            进入直播间
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+          </a>
+          <a class="btn btn-ghost" id="space-btn" href="https://space.bilibili.com/2482644" target="_blank" rel="noopener noreferrer">B 站主页</a>
+        </div>
+      </div>
+
+      <div class="welcome" aria-label="欢迎语">
+        <div class="bubble bubble-pink bubble-float-1">
+          <span class="cat-ears" aria-hidden="true"><i></i><i></i></span>
+          <p>欢迎来到氿氿的直播空间，希望玩得开心～</p>
+        </div>
+        <div class="bubble bubble-violet bubble-float-2">
+          <span class="cat-ears" aria-hidden="true"><i></i><i></i></span>
+          <p>接下来会有更多功能，敬请期待！</p>
+        </div>
+        <div class="welcome-art">
+          <span class="welcome-glow" aria-hidden="true"></span>
+          <img class="mascot" src="img/mascot.png" alt="氿氿的 Q 版形象">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全部回放 -->
+  <section class="section" id="replays">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-title"><span class="idx">01</span><h2>全部直播回放</h2></div>
+        <span class="section-sub" id="replay-hint"></span>
+      </div>
+
+      <div class="tools" style="margin-bottom:10px">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="replay-search" type="search" placeholder="搜标题，比如 绝区零" aria-label="搜索回放标题">
+        </label>
+        <div class="chips" id="year-chips" role="group" aria-label="按年份筛选"></div>
+        <div class="chips" id="slot-chips" role="group" aria-label="按时段筛选"></div>
+      </div>
+
+      <div class="card" style="padding:6px 10px 4px">
+        <div class="table-head">
+          <span class="c-d">日</span><span class="c-mon">月</span><span class="c-slot">时段</span><span class="c-th">标题</span><span class="c-dur" style="text-align:right">时长</span><span class="c-views" style="text-align:right">播放</span>
+        </div>
+        <div id="replay-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态 -->
+  <section class="section" id="dynamics">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-title"><span class="idx">02</span><h2>动态</h2></div>
+        <span class="section-sub" id="dyn-hint"></span>
+      </div>
+      <div id="dyn-list"></div>
+    </div>
+  </section>
+
+  <!-- 合集 -->
+  <section class="section" id="collections">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-title"><span class="idx">03</span><h2>合集</h2></div>
+        <span class="section-sub" id="collection-hint"></span>
+      </div>
+      <div class="collection-grid" id="collection-grid"></div>
+      <div class="collection-detail" id="collection-detail" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>氿氿的直播空间 · 非官方粉丝站</span>
+      <div class="footer-links">
+        <a href="https://live.bilibili.com/943565" target="_blank" rel="noopener noreferrer">直播间</a>
+        <a href="https://space.bilibili.com/2482644" target="_blank" rel="noopener noreferrer">B 站主页</a>
+        <span>数据更新于 <span id="sync-time">—</span></span>
+      </div>
+    </div>
+    <p class="footer-note">
+      <b>本站为非官方粉丝站</b>，记录与版权归 <b id="footer-owner">主播</b> 所有，所有播放、动态都跳转 B 站官方页面。
+      数据来自 B 站公开接口，由脚本定期同步，可能比实际晚一些。
+    </p>
+  </div>
+</footer>
+
+<script src="js/data.js?v=1796663206079"></script>
+<script src="js/extra.js?v=1796527718"></script>
+<script src="js/notes.js?v=1796527718"></script>
+<script src="js/app.js?v=1796670100"></script>
+</body>
+</html>
+
+
