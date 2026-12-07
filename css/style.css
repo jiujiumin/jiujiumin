@@ -430,3 +430,27 @@ details[open] > .month-head .line { background: transparent; }
 
 
 
+
+/* ---- 合集点击仪式感 ---- */
+.collection-chibi .spark {
+  position: absolute; left: 50%; bottom: 10px; z-index: 3;
+  pointer-events: none; opacity: 0; line-height: 1;
+  color: #ff2e6b; text-shadow: 0 0 1px #fff, 0 0 8px rgba(255, 46, 107, .45);
+  animation: spark-fly .72s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes spark-fly {
+  0%   { opacity: 0; transform: translate(-50%, 0) scale(.5) rotate(0deg); }
+  22%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1.15) rotate(24deg); }
+}
+.collection-card.is-entering .collection-cover { transform: scale(.962); }
+.collection-card.is-entering .collection-meta b { color: var(--accent); }
+.collection-detail.is-entering { animation: detail-in .34s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-chibi .spark { animation: none !important; }
+  .collection-card.is-entering .collection-cover { transform: none; }
+}

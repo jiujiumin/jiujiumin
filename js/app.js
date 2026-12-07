@@ -362,6 +362,24 @@
     return null;
   }
 
+  /* 点击时的星星特效 */
+  function burstSparks(card, stage) {
+    var chars = ['✦', '✧', '❀', '♡', '✿', '✦'];
+    for (var i = 0; i < 6; i++) {
+      var s = el('span', 'spark');
+      s.textContent = chars[i % chars.length];
+      var ang = (-165 + i * 33) * Math.PI / 180;
+      var dist = 24 + Math.random() * 20;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.animationDelay = (i * 16) + 'ms';
+      s.style.fontSize = (9 + Math.random() * 5) + 'px';
+      stage.appendChild(s);
+      (function (node) {
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 950);
+      })(s);
+    }
+  }
   function renderCollections() {
     var box = $('#collection-grid');
     if (!box) return;
@@ -389,16 +407,29 @@
         e.preventDefault();
         if (a.dataset.entering) return;
         a.dataset.entering = '1';
+
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var done = false, timer;
+
         function go() {
           if (done) return;
           done = true;
           clearTimeout(timer);
           stage.classList.remove('is-jumping');
+          a.classList.remove('is-entering');
           a.dataset.entering = '';
           location.hash = a.getAttribute('href');
         }
+
+        if (reduced) { go(); return; }
+
+        // ① 卡片轻微按下去
+        a.classList.add('is-entering');
+        // ② 小人跳起来
         stage.classList.add('is-jumping');
+        // ③ 星星从脚下炸开
+        burstSparks(a, stage);
+
         chibi.addEventListener('animationend', go, { once: true });
         timer = setTimeout(go, 1100);
       });
@@ -422,6 +453,12 @@
     var c = parts[0] === 'collections' && parts[1] ? collectionById(parts[1]) : null;
     grid.hidden = !!c;
     detail.hidden = !c;
+    if (c) {
+      detail.classList.remove('is-entering');
+      void detail.offsetWidth;
+      detail.classList.add('is-entering');
+      setTimeout(function () { detail.classList.remove('is-entering'); }, 420);
+    }
     if (!c) {
       detail.innerHTML = '';
       var gridHint = $('#collection-hint');
