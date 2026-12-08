@@ -16,7 +16,8 @@
   var SLOTS = ['早台', '下午', '晚间', '深夜'];
   var SLOT_COLOR = { '早台': 'var(--c-early)', '下午': 'var(--c-afternoon)', '晚间': 'var(--c-evening)', '深夜': 'var(--c-late)' };
   var COLLECTIONS = [
-    { id: 'tsurezure', title: '徒然喜欢你', cover: 'img/collection-tsurezure.jpg', keywords: ['徒然喜欢你'] },
+    { id: 'tsurezure', title: '徒然喜欢你', cover: 'img/collection-tsurezure.jpg', chibi: 'img/collection-tsurezure-chibi.png', keywords: ['徒然喜欢你'] },
+    { id: 'oregairu', title: '我的青春恋爱物语果然有问题', cover: 'img/collection-oregairu.jpg', chibi: 'img/collection-iroha-chibi.png', keywords: ['春物'], wide: true, chibiBelowTitle: true },
   ];
 
   /* ---------- 工具 ---------- */
@@ -389,6 +390,7 @@
       var a = el('a', 'collection-card');
       a.href = '#collections/' + c.id;
       var cover = el('div', 'collection-cover');
+      if (c.wide) cover.classList.add('is-wide');
       var img = document.createElement('img');
       img.src = c.cover; img.alt = c.title + ' 合集封面'; img.loading = 'lazy';
       cover.appendChild(img);
@@ -396,11 +398,10 @@
 
       var stage = el('div', 'collection-chibi');
       var chibi = document.createElement('img');
-      chibi.src = 'img/collection-tsurezure-chibi.png';
+      chibi.src = c.chibi || 'img/collection-tsurezure-chibi.png';
       chibi.alt = '';
       chibi.setAttribute('aria-hidden', 'true');
       stage.appendChild(chibi);
-      a.appendChild(stage);
 
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -437,7 +438,13 @@
       var meta = el('div', 'collection-meta');
       meta.appendChild(el('b', null, esc(c.title)));
       meta.appendChild(el('span', null, list.length + ' 场'));
-      a.appendChild(meta);
+      if (c.chibiBelowTitle) {
+        a.appendChild(meta);
+        a.appendChild(stage);
+      } else {
+        a.appendChild(stage);
+        a.appendChild(meta);
+      }
       box.appendChild(a);
     });
     var hint = $('#collection-hint');
@@ -474,6 +481,7 @@
 
     var head = el('div', 'collection-detail-head');
     var thumb = el('div', 'collection-detail-cover');
+    if (c.wide) thumb.classList.add('is-wide');
     var timg = document.createElement('img');
     timg.src = c.cover; timg.alt = '';
     thumb.appendChild(timg);

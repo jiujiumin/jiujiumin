@@ -244,6 +244,7 @@ details[open] > .month-head .line { background: transparent; }
   transition: .18s;
 }
 .collection-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.collection-cover.is-wide { aspect-ratio: 16 / 9; }
 .collection-card:hover .collection-cover { border-color: var(--border-2); box-shadow: 0 12px 28px -16px rgba(140, 30, 80, .4); }
 .collection-card:hover .collection-cover img { transform: scale(1.03); }
 .collection-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; }
@@ -287,6 +288,7 @@ details[open] > .month-head .line { background: transparent; }
 .collection-detail-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .collection-detail-cover { width: 54px; flex-shrink: 0; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; background: var(--card-2); }
 .collection-detail-cover img { width: 100%; aspect-ratio: 15 / 16; object-fit: cover; }
+.collection-detail-cover.is-wide img { aspect-ratio: 16 / 9; }
 .collection-detail-head h3 { font-size: 15px; }
 .collection-detail-head p { margin-top: 2px; font-size: 11.5px; color: var(--dim); }
 
