@@ -18,6 +18,7 @@
   var COLLECTIONS = [
     { id: 'tsurezure', title: '徒然喜欢你', cover: 'img/collection-tsurezure.jpg', chibi: 'img/collection-tsurezure-chibi.png', keywords: ['徒然喜欢你'] },
     { id: 'oregairu', title: '我的青春恋爱物语果然有问题', cover: 'img/collection-oregairu.jpg', chibi: 'img/collection-iroha-chibi.png', keywords: ['春物'], wide: true, chibiBelowTitle: true },
+    { id: 'revue', title: '少女歌剧', cover: 'img/collection-revue.jpg', chibi: 'img/collection-revue-chibi.png', keywords: ['少女歌剧'], poster: true },
   ];
 
   /* ---------- 工具 ---------- */
@@ -391,6 +392,7 @@
       a.href = '#collections/' + c.id;
       var cover = el('div', 'collection-cover');
       if (c.wide) cover.classList.add('is-wide');
+      if (c.poster) cover.classList.add('is-poster');
       var img = document.createElement('img');
       img.src = c.cover; img.alt = c.title + ' 合集封面'; img.loading = 'lazy';
       cover.appendChild(img);
